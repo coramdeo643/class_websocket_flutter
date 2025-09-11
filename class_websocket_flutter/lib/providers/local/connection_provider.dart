@@ -29,16 +29,16 @@ class ConnectionStateNotifier extends Notifier<ConnectionState> {
     _setupCallbacks();
     _chatRepository.init();
 
-    return ConnectionState(isConnected: false, status: "연결 준비중");
+    return ConnectionState(isConnected: false, status: "Loading...");
   }
 
   void _setupCallbacks() {
     _chatRepository.onConnected = () {
-      state = state.copyWith(isConnected: true, status: "연결됨");
+      state = state.copyWith(isConnected: true, status: "Connected");
     };
 
     _chatRepository.onDisconnected = () {
-      state = state.copyWith(isConnected: false, status: "연결 해제됨");
+      state = state.copyWith(isConnected: false, status: "DisConnected");
     };
 
     _chatRepository.onError = (error) {

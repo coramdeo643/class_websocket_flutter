@@ -1,6 +1,10 @@
+import 'package:class_websocket_flutter/pages/chat/widgets/chat_connection_status.dart';
+import 'package:class_websocket_flutter/providers/local/chat_message_provider.dart';
 import 'package:class_websocket_flutter/providers/local/connection_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'chat_input_field.dart';
 
 class ChatBody extends ConsumerStatefulWidget {
   const ChatBody({super.key});
@@ -24,8 +28,24 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     );
   }
 
+  void _sendMessage() {
+    final content = _editingController.text.trim();
+    if (content.isEmpty) return;
+    _editingController.clear();
+    // call only once
+    ref.read(chatMessageProvider.notifier).sendMessage(content);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Container(
+      child: Column(
+        children: [
+          ChatConnectionStatus(),
+          ChatInputField(
+              controller: _editingController, onSendMessage: _sendMessage)
+        ],
+      ),
+    );
   }
 }
