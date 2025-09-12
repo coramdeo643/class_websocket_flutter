@@ -115,8 +115,8 @@ class ChatRepository {
   void _handleIncomingMessage(String messageBody) {
     try {
       print('Message Received : $messageBody');
-      final jsonData = jsonDecode(messageBody);
-      final dto = ChatMessageDto.fromJson(jsonData);
+      final Map<String, dynamic> jsonData = jsonDecode(messageBody);
+      final ChatMessageDto dto = ChatMessageDto.fromJson(jsonData);
       final ChatMessage message = dto.toModel();
       onMessage?.call(message);
     } catch (e) {
