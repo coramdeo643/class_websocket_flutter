@@ -42,7 +42,7 @@ class ConnectionStateNotifier extends Notifier<ConnectionState> {
     };
 
     _chatRepository.onError = (error) {
-      state = state.copyWith(isConnected: false, status: '$error');
+      state = state.copyWith(isConnected: false, status: error);
     };
   }
 

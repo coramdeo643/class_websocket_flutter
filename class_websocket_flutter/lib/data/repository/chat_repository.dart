@@ -21,7 +21,7 @@ class ChatRepository {
   // 플랫폼별 서버 주소 설정
   static String get serverUrl {
     if (Platform.isAndroid) {
-      return 'http://192.168.0.132:8080';
+      return 'http://10.0.2.2:8080';
       // 192.168.0.132:8080 <- 강사 컴퓨터 서버 주소
     } else if (Platform.isIOS) {
       return 'http://localhost:8080';
